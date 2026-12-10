@@ -9,6 +9,12 @@ jobs:
   sdk-cache:
     runs-on: windows-2022
     steps:
+      - uses: actions/checkout@v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install archive extractor
+        shell: pwsh
+        run: choco install unzip --yes --no-progress
       - uses: subosito/flutter-action@v2.23.0
         with:
           channel: stable
