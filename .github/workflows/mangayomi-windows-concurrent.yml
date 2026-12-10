@@ -97,7 +97,9 @@ jobs:
           spec_path=Path('pubspec.yaml');lock_path=Path('pubspec.lock')
           spec=yaml.safe_load(spec_path.read_text(encoding='utf-8'))
           lock=yaml.safe_load(lock_path.read_text(encoding='utf-8'))
-          def mirror(url): return url.replace('https://github.com/kodjodevf/','https://github.com/mangayomi-forked/')
+          def mirror(url):
+              if url.endswith('/m_extension_server.git'): return 'https://github.com/Schnitzel5/m_extension_server.git'
+              return url.replace('https://github.com/kodjodevf/','https://github.com/mangayomi-forked/')
           for group in ['dependencies','dependency_overrides','dev_dependencies']:
               for name,value in spec.get(group,{}).items():
                   if isinstance(value,dict) and isinstance(value.get('git'),dict):
